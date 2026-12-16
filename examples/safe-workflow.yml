@@ -1,0 +1,16 @@
+name: Safe EXAMPLE workflow
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2, pinned to a full commit SHA
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Greet
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: echo "Thanks for $TITLE"
+      - run: python -m unittest discover -s tests
